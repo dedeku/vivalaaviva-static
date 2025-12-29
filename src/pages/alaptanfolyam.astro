@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCourseBySlug } from '../lib/payload-client';
+
+const course = await getCourseBySlug('alaptanfolyam');
+
+const title = "Alaptanfolyam | Viva la Aviva";
+const description = "Ismerd meg az Aviva-módszer alapjait egy intenzív, 4 órás tanfolyamon. Tanuld meg a gyakorlatokat szakértő oktatóval.";
+
+// Fallback data
+const displayCourse = course || {
+  title: 'Alaptanfolyam',
+  price: 25000,
+  duration: '4 óra',
+  description: 'Az alaptanfolyam során elsajátítod az Aviva-módszer teljes gyakorlatsorát.',
+  features: [
+    { feature: 'Teljes Aviva gyakorlatsor megtanulása' },
+    { feature: 'Személyre szabott útmutatás' },
+    { feature: 'Kérdések és válaszok' },
+    { feature: 'Gyakorlati tippek' }
+  ]
+};
+---
+
+<Layout title={title} description={description}>
+  <section class="pt-40 pb-20 bg-[#FDE8E4]">
+    <div class="container mx-auto px-4 md:px-8 max-w-5xl">
+      <div class="text-center mb-16">
+        <h1 class="text-6xl md:text-8xl font-black text-gray-900 uppercase mb-6">{displayCourse.title}</h1>
+        <p class="text-2xl text-gray-600 font-light">{displayCourse.duration} • {displayCourse.price.toLocaleString('hu-HU')} Ft</p>
+      </div>
+      
+      <div class="prose prose-lg max-w-none text-gray-600 leading-relaxed">
+        <p class="text-xl">{typeof displayCourse.description === 'string' ? displayCourse.description : 'Az alaptanfolyam során elsajátítod az Aviva-módszer teljes gyakorlatsorát.'}</p>
+        
+        <h2 class="text-3xl font-black text-gray-900 uppercase mt-16 mb-8">Mit tartalmaz?</h2>
+        <ul class="space-y-4">
+          {displayCourse.features?.map((item: any) => (
+            <li class="flex items-start space-x-3">
+              <svg class="w-6 h-6 text-[#E88B7D] shrink-0 mt-1" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+              </svg>
+              <span>{item.feature}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      
+      <div class="mt-16 text-center">
+        <a href="mailto:hello@vivalaaviva.hu?subject=Jelentkezés alaptanfolyamra" class="bg-[#E88B7D] text-white px-12 py-6 rounded-2xl font-black uppercase tracking-widest hover:bg-gray-900 transition-all shadow-lg inline-block text-lg">
+          Jelentkezem
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+

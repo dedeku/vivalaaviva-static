@@ -1,0 +1,102 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getBlogPosts, getBlogPostBySlug } from '../../lib/payload-client';
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts();
+  
+  // Fallback posts if CMS not populated
+  const fallbackPosts = [
+    { slug: 'stressz-kortizol' },
+    { slug: 'kutatas' },
+    { slug: 'gyakorlatok' }
+  ];
+  
+  const displayPosts = posts.length > 0 ? posts : fallbackPosts;
+  
+  return displayPosts.map((post) => ({
+    params: { slug: post.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const post = await getBlogPostBySlug(slug);
+
+// Fallback post data
+const fallbackPost = {
+  title: 'Blog cikk',
+  excerpt: 'Részletek hamarosan...',
+  content: 'A tartalom hamarosan elérhető lesz a CMS-ben.',
+  image: { url: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2120&auto=format&fit=crop', alt: 'Blog' },
+  category: 'általános',
+  publishedAt: new Date().toISOString()
+};
+
+const displayPost = post || fallbackPost;
+
+const title = `${displayPost.title} | Blog | Viva la Aviva`;
+const description = displayPost.excerpt;
+---
+
+<Layout title={title} description={description}>
+  <!-- Hero Section -->
+  <section class="pt-40 pb-20 bg-[#FDE8E4] relative overflow-hidden">
+    <div class="container mx-auto px-4 md:px-8 max-w-4xl relative z-10">
+      <div class="space-y-8">
+        <div class="flex items-center space-x-3 text-sm">
+          <span class="text-[#E88B7D] font-bold uppercase tracking-wider">{displayPost.category}</span>
+          <span class="text-gray-400">•</span>
+          <span class="text-gray-600">{new Date(displayPost.publishedAt).toLocaleDateString('hu-HU')}</span>
+        </div>
+        <h1 class="text-5xl md:text-7xl font-black text-gray-900 leading-tight">
+          {displayPost.title}
+        </h1>
+        <p class="text-xl text-gray-600 font-light leading-relaxed">
+          {displayPost.excerpt}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Image -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 md:px-8 max-w-5xl">
+      <div class="relative overflow-hidden rounded-tr-[4rem] rounded-bl-[4rem] aspect-[16/9]">
+        <img 
+          src={displayPost.image?.url || 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2120&auto=format&fit=crop'} 
+          alt={displayPost.image?.alt || displayPost.title}
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4 md:px-8 max-w-3xl">
+      <div class="prose prose-lg max-w-none text-gray-600 leading-relaxed">
+        {typeof displayPost.content === 'string' ? (
+          <p>{displayPost.content}</p>
+        ) : (
+          <div>
+            <p>A teljes tartalom hamarosan elérhető lesz a CMS-ben.</p>
+            <p>Addig is, írj nekünk bátran kérdéseiddel: <a href="mailto:hello@vivalaaviva.hu">hello@vivalaaviva.hu</a></p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Back to Blog -->
+  <section class="py-16 bg-white border-t border-gray-100">
+    <div class="container mx-auto px-4 md:px-8 max-w-3xl text-center">
+      <a href="/blog" class="inline-flex items-center space-x-2 text-[#E88B7D] font-bold hover:text-gray-900 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        <span>Vissza a bloghoz</span>
+      </a>
+    </div>
+  </section>
+</Layout>
+

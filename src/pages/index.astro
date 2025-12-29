@@ -1,0 +1,303 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Accordion from '../components/Accordion.astro';
+import { getFAQItems, getTestimonials, getLatestBlogPosts } from '../lib/payload-client';
+
+// Fetch data from Payload CMS (will fallback to empty arrays if CMS not running)
+const faqItems = await getFAQItems();
+const testimonials = await getTestimonials();
+const blogPosts = await getLatestBlogPosts(3);
+
+// Convert FAQ items for Accordion component
+const faqForAccordion = faqItems.map(item => ({
+  question: item.question,
+  answer: typeof item.answer === 'string' ? item.answer : 'Válasz betöltése...'
+}));
+
+const dreamBenefits = [
+  'ha a ciklusod kiszámítható lenne?',
+  'ha a menstruáció nem fájna, így nem kellene hónapról hónapra átgondolnod azt, hogy hol leszel és mit nem csinálhatsz majd azokon a napokon?',
+  'ha nem kellene fogamzásgátlót vagy különféle fájdalomcsillapítókat rendszeresen szedned azért, hogy nagyjából elviselhetőek legyenek ezek a napok?',
+  'ha nem lennének ciszták és miómák a méhedben?',
+  'ha a felnőttkorod jelentős része nem azzal telne, hogy újabb és újabb szakorvosi konzultáción, laborvizsgálatokon üldögélj?',
+  'ha támogatni tudnád a kisbabádat abban, hogy megfoganjon?',
+  'ha a változókor nem a váratlanul lecsapó hőhullámokról szólna?',
+  'ha a gátizmaid újra olyan erősek lennének, mint a kamasz éveidben és fel sem merülne benned, hogy nem te irányítod az „övön aluli" történéseket?'
+];
+---
+
+<Layout title="Viva la Aviva - Avivázz Voith Rita Aviva-oktatóval">
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-24 lg:pt-52 lg:pb-32 overflow-hidden bg-[#FDE8E4]">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-white/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+    <div class="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-white/10 rounded-full filter blur-[100px] opacity-60"></div>
+    
+    <div class="container mx-auto px-4 md:px-8 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+      <div class="space-y-10 max-w-3xl">
+        <div class="inline-flex items-center space-x-3 bg-white/40 border border-white/20 text-[#E88B7D] px-5 py-2 rounded-full text-xs font-bold tracking-wide">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          <span>Női Egészség & Harmónia</span>
+        </div>
+        
+        <h1 class="text-6xl md:text-8xl font-black leading-tight text-gray-900 tracking-tight uppercase">
+          VIVA LA <br />
+          <span class="relative inline-block mt-2">
+            <span class="absolute inset-x-[-0.1em] inset-y-[0.1em] bg-white/30 -z-10"></span>
+            <span class="relative px-2">AVIVA</span>
+          </span>
+        </h1>
+        
+        <p class="text-xl text-gray-700 leading-relaxed font-light max-w-xl">
+          Fedezd fel a módszert, amivel <span class="text-gray-900 font-bold">átveheted az irányítást</span> a saját tested felett. Gyógyszerek nélkül, természetesen.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row space-y-5 sm:space-y-0 sm:space-x-8 items-start sm:items-center">
+          <a href="#kapcsolat" class="bg-[#E88B7D] text-white px-10 py-5 rounded-2xl text-lg font-black shadow-lg hover:-translate-y-1 transition-all flex items-center space-x-3 group">
+            <span>Ingyenes konzultáció</span>
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </a>
+          
+          <a href="/tanfolyamok" class="text-gray-800 font-bold text-sm hover:text-[#E88B7D] transition-colors uppercase tracking-widest">
+            Tanfolyamok nézése
+          </a>
+        </div>
+        
+        <div class="flex items-center space-x-6 pt-4 border-t border-white/20 max-w-sm">
+          <div class="flex -space-x-2">
+            {[1,2,3,4].map(i => (
+              <div class="w-10 h-10 rounded-full border-2 border-white bg-gray-200 overflow-hidden shadow-sm">
+                <img src={`https://i.pravatar.cc/150?u=${i+20}`} alt="User" />
+              </div>
+            ))}
+          </div>
+          <div class="text-xs font-medium text-gray-500">
+            <span class="text-[#E88B7D] font-bold">500+</span> elégedett hölgy
+          </div>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-white/20 rounded-full opacity-60 blur-3xl"></div>
+        
+        <div class="relative z-10 p-4">
+          <img 
+            src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2120&auto=format&fit=crop" 
+            alt="Aviva Practice Hero" 
+            class="rounded-tr-[5rem] rounded-bl-[5rem] shadow-2xl relative z-10 w-full object-cover aspect-[4/5]"
+          />
+          
+          <div class="absolute -bottom-10 left-1/2 -translate-x-1/2 bg-white/80 backdrop-blur-md p-6 rounded-3xl shadow-xl z-20 flex items-center space-x-4 min-w-[240px] border border-white/50">
+            <div class="bg-[#E88B7D] p-3 rounded-2xl text-white shadow-md">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-lg font-black text-gray-900">Harmónia</p>
+              <p class="text-[10px] text-gray-400 font-medium tracking-tight uppercase">visszatalálni önmagadhoz</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="py-24 bg-white" id="method">
+    <div class="container mx-auto px-4 md:px-8 max-w-6xl">
+      <div class="relative group">
+        <div class="absolute inset-0 bg-gradient-to-tr from-[#E88B7D] to-[#F9CFCC] rounded-tr-[8rem] rounded-bl-[8rem] rotate-3 scale-[1.03] opacity-20 group-hover:rotate-6 transition-all duration-700"></div>
+        <div class="bg-gradient-to-br from-[#FFF5F3] to-[#FFF0EE] p-10 md:p-20 rounded-tr-[8rem] rounded-bl-[8rem] shadow-2xl relative overflow-hidden z-10 border border-white/40">
+          <div class="relative z-10">
+            <div class="mb-16 text-center space-y-4">
+              <div class="inline-flex items-center space-x-2 text-[#E88B7D] mb-2 uppercase tracking-[0.3em] font-bold text-[10px]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Kérdések neked</span>
+              </div>
+              <h2 class="text-4xl md:text-5xl font-black text-gray-900 leading-tight tracking-tight uppercase">
+                Gondoltál már rá, hogy milyen lenne...
+              </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-x-16 gap-y-10 mb-16">
+              {dreamBenefits.map((text) => (
+                <div class="flex items-start space-x-6 group/item">
+                  <div class="mt-2 shrink-0 w-2.5 h-2.5 bg-[#E88B7D] rounded-full shadow-sm group-hover/item:scale-125 transition-transform"></div>
+                  <p class="text-base md:text-lg text-gray-800 font-light leading-relaxed">
+                    {text}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div class="pt-10 border-t border-gray-900/10 flex flex-col md:flex-row items-center justify-between gap-8">
+              <p class="text-3xl md:text-4xl font-black text-gray-900 italic">
+                Segítek benne.
+              </p>
+              <a 
+                href="/tanfolyamok"
+                class="bg-[#1D1E2C] text-white px-10 py-4 rounded-xl font-bold hover:bg-gray-800 transition-all transform hover:scale-105 shadow-xl uppercase tracking-widest text-sm"
+              >
+                Változtatni akarok
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro Text Section -->
+  <section class="py-24 bg-white relative">
+    <div class="container mx-auto px-4 md:px-8 text-center max-w-5xl">
+      <div class="relative group mb-12">
+        <div class="absolute inset-0 bg-gradient-to-tr from-[#E88B7D] to-[#F9CFCC] rounded-tr-[5rem] rounded-bl-[5rem] -rotate-2 scale-[1.02] opacity-10 group-hover:rotate-0 transition-all duration-700"></div>
+        <div class="bg-[#FFFDFD] p-12 md:p-20 rounded-tr-[5rem] rounded-bl-[5rem] border border-[#FDE8E4] relative z-10 shadow-sm">
+          <h2 class="text-4xl md:text-5xl font-black mb-12 leading-[1.2] text-gray-900 tracking-tight uppercase">
+            Állítsd helyre a tested hormonegyensúlyát természetes úton
+          </h2>
+          <div class="space-y-8 text-lg text-gray-500 leading-relaxed font-light text-left md:text-center px-4 max-w-4xl mx-auto">
+            <p>
+              Az Aviva-rendszer fő pillére egy egyedi edzésprogram, amely sajátos mozdulatokkal serkenti a hormonális egyensúlyt és a kismedence egészségét. A torna fokozza a tápanyagokban, hormonokban és vitaminokban gazdag véráramot a kismedencei szervek felé, aktiválva, helyreállítva, regenerálva és támogatva azok működését.
+            </p>
+            <div class="p-8 bg-[#FFF0F0] rounded-tr-[3rem] rounded-bl-[3rem] border border-[#FDE8E4] relative group/quote max-w-3xl mx-auto shadow-sm">
+              <p class="font-semibold text-gray-800 italic text-xl md:text-2xl">
+                "Miben segít mindez neked? Abban, hogy teljesebb, harmonikusabb életet élhess, akár egészségügyi problémáid megoldásával is."
+              </p>
+            </div>
+          </div>
+          <div class="mt-12">
+            <a href="/az-aviva-modszer" class="bg-white border-2 border-[#E88B7D] text-[#E88B7D] px-10 py-4 rounded-2xl font-bold uppercase tracking-widest hover:bg-[#E88B7D] hover:text-white transition-all inline-block">
+              Tudj meg többet
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instructor Section -->
+  <section class="py-24 bg-[#FFF0F0]/50" id="about">
+    <div class="container mx-auto px-4 md:px-8 flex flex-col items-center">
+      <div class="relative mb-16 group">
+        <div class="absolute inset-0 bg-gradient-to-tr from-[#E88B7D] to-[#F9CFCC] rounded-tr-[6rem] rounded-bl-[6rem] rotate-3 scale-[1.05] opacity-20 group-hover:rotate-6 transition-all duration-700"></div>
+        <img 
+          src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1976&auto=format&fit=crop" 
+          alt="Voith Rita" 
+          class="w-[320px] h-[450px] md:w-[650px] md:h-[450px] object-cover rounded-tr-[6rem] rounded-bl-[6rem] relative z-10 shadow-2xl grayscale hover:grayscale-0 transition-all duration-1000"
+        />
+      </div>
+      
+      <div class="max-w-4xl text-center space-y-10">
+        <h2 class="text-5xl md:text-7xl font-black tracking-tight uppercase">Aviva-oktatód: <br/><span class="text-[#E88B7D]">Voith Rita</span></h2>
+        <div class="space-y-6 text-gray-600 text-xl leading-relaxed italic">
+          <p>Te is szenvedsz a rendszertelen vagy fájdalmas menstruációtól? A fogantatás nehézségeitől? A testi-lelki harmónia hiányától?</p>
+          <p class="font-bold text-gray-900 not-italic text-2xl md:text-3xl max-w-3xl mx-auto uppercase">Megértelek. Én is jártam itt. Voith Rita vagyok, Aviva-oktató, a leendő segítőd.</p>
+        </div>
+        <a href="/oktato-voith-rita" class="mt-10 bg-white border-2 border-gray-900 text-gray-900 px-10 py-5 rounded-2xl font-bold uppercase hover:bg-gray-900 hover:text-white transition-all shadow-lg inline-block">
+          Ismerj meg
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  {testimonials.length > 0 && (
+    <section class="py-32 bg-white">
+      <div class="container mx-auto px-4 md:px-8 max-w-7xl">
+        <div class="text-center mb-24">
+          <h2 class="text-5xl md:text-7xl font-black tracking-tight text-gray-900 uppercase">Sikertörténetek</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-12">
+          {testimonials.slice(0, 3).map((story) => (
+            <div class="relative group">
+              <div class="absolute inset-0 bg-gradient-to-tr from-[#FDE8E4] to-[#F9CFCC] rounded-tr-[3rem] rounded-bl-[3rem] rotate-2 scale-[1.03] opacity-20 group-hover:rotate-4 transition-all duration-500"></div>
+              <div class="bg-white p-10 rounded-tr-[3rem] rounded-bl-[3rem] shadow-xl border border-gray-50 relative z-10 h-full flex flex-col hover:-translate-y-2 transition-all duration-500">
+                <h3 class="text-2xl font-black text-gray-900 mb-1">{story.name}</h3>
+                <p class="text-[#E88B7D] text-sm font-bold uppercase tracking-wider mb-6">{story.title}</p>
+                <p class="text-gray-600 font-light leading-relaxed text-lg italic">
+                  "{story.text}"
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ Section -->
+  {faqForAccordion.length > 0 && (
+    <section class="py-32 bg-[#FFF0F0]/30" id="faq">
+      <div class="container mx-auto px-4 md:px-8 max-w-5xl">
+        <div class="text-center mb-20">
+          <h2 class="text-5xl md:text-7xl font-black tracking-tight text-gray-900 uppercase mb-6">Gyakori kérdések</h2>
+          <p class="text-xl text-gray-600 font-light">Minden, amit tudnod kell az Aviva-módszerről</p>
+        </div>
+        
+        <div class="bg-white p-8 md:p-16 rounded-tr-[4rem] rounded-bl-[4rem] shadow-xl border border-gray-50">
+          <Accordion items={faqForAccordion} />
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Blog Preview Section -->
+  {blogPosts.length > 0 && (
+    <section class="py-32 bg-white">
+      <div class="container mx-auto px-4 md:px-8 max-w-7xl">
+        <div class="text-center mb-20">
+          <h2 class="text-5xl md:text-7xl font-black tracking-tight text-gray-900 uppercase mb-6">Legfrissebb írások</h2>
+          <p class="text-xl text-gray-600 font-light">Tudás, inspiráció és gyakorlati tanácsok</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-12">
+          {blogPosts.map((post) => (
+            <a href={`/blog/${post.slug}`} class="group">
+              <div class="relative overflow-hidden rounded-tr-[3rem] rounded-bl-[3rem] mb-6 aspect-[4/3]">
+                <img 
+                  src={post.image?.url || 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2120&auto=format&fit=crop'} 
+                  alt={post.title}
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+              </div>
+              <h3 class="text-2xl font-black text-gray-900 mb-4 group-hover:text-[#E88B7D] transition-colors">{post.title}</h3>
+              <p class="text-gray-600 font-light leading-relaxed">{post.excerpt}</p>
+            </a>
+          ))}
+        </div>
+        
+        <div class="text-center mt-16">
+          <a href="/blog" class="bg-[#E88B7D] text-white px-10 py-4 rounded-2xl font-bold uppercase tracking-widest hover:bg-gray-900 transition-all inline-block shadow-lg">
+            Összes cikk
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Contact CTA Section -->
+  <section class="py-32 bg-gradient-to-br from-[#E88B7D] to-[#F9CFCC] relative overflow-hidden" id="kapcsolat">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
+    
+    <div class="container mx-auto px-4 md:px-8 max-w-4xl text-center relative z-10">
+      <h2 class="text-5xl md:text-7xl font-black text-white mb-8 uppercase">Kezdjük el együtt!</h2>
+      <p class="text-2xl text-white/90 mb-12 font-light">Kérdésed van? Írj bátran!</p>
+      
+      <div class="space-y-6">
+        <a href="mailto:hello@vivalaaviva.hu" class="text-3xl font-bold text-white hover:text-gray-900 transition-colors block">
+          hello@vivalaaviva.hu
+        </a>
+        <p class="text-white/80 text-lg">Budapest, XI. kerület</p>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,152 @@
+---
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const menuItems = [
+  { label: 'Az oktatóról', href: '/oktato-voith-rita' },
+  { label: 'A módszerről', href: '/az-aviva-modszer' },
+  { label: 'Tanfolyamok', href: '/tanfolyamok' },
+  { label: 'Blog', href: '/blog' },
+];
+
+const isActive = (href: string) => {
+  if (href === '/' && currentPath === '/') return true;
+  if (href !== '/' && currentPath.startsWith(href)) return true;
+  return false;
+};
+---
+
+<nav class="fixed top-0 left-0 right-0 z-[100] px-4 pt-4 md:pt-6 pointer-events-none" id="navbar">
+  <div 
+    class="mx-auto max-w-7xl transition-all duration-500 ease-out pointer-events-auto bg-white/40 backdrop-blur-md py-4 px-8 rounded-[2rem] border border-white/30 shadow-sm"
+    id="navbar-container"
+  >
+    <div class="flex items-center justify-between">
+      <a href="/" class="flex items-center space-x-2 cursor-pointer">
+        <img 
+          src="https://framerusercontent.com/images/qXCMhQM7hzzDqyUzYTcCEvJdbk.png" 
+          alt="Viva La Aviva Logo" 
+          class="transition-all duration-300 object-contain h-10 md:h-14"
+          id="navbar-logo"
+        />
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center space-x-10">
+        {menuItems.map((item) => (
+          <a 
+            href={item.href}
+            class={`text-gray-600 hover:text-[#E88B7D] font-bold text-sm uppercase tracking-wider transition-all hover:scale-105 ${
+              isActive(item.href) ? 'text-[#E88B7D]' : ''
+            }`}
+          >
+            {item.label}
+          </a>
+        ))}
+        <a 
+          href="#kapcsolat" 
+          class="bg-[#E88B7D] text-white px-8 py-2.5 rounded-full font-black text-sm uppercase tracking-widest hover:bg-gray-900 transition-all transform hover:scale-105 shadow-md active:scale-95"
+        >
+          Kapcsolat
+        </a>
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button 
+        class="md:hidden text-gray-800 p-2 pointer-events-auto"
+        id="mobile-menu-toggle"
+        aria-label="Toggle menu"
+      >
+        <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div 
+    class="md:hidden absolute top-20 left-4 right-4 bg-white/95 backdrop-blur-xl shadow-2xl rounded-3xl overflow-hidden transition-all duration-300 ease-in-out pointer-events-auto border border-gray-100 opacity-0 -translate-y-4 scale-95 pointer-events-none"
+    id="mobile-menu"
+  >
+    <div class="flex flex-col p-8 space-y-6">
+      {menuItems.map((item) => (
+        <a 
+          href={item.href}
+          class="text-xl text-gray-800 font-black uppercase tracking-tight border-b border-gray-50 pb-2 text-left"
+        >
+          {item.label}
+        </a>
+      ))}
+      <a 
+        href="#kapcsolat" 
+        class="bg-[#E88B7D] text-white px-6 py-4 rounded-2xl font-black uppercase tracking-widest shadow-lg text-center"
+      >
+        Kapcsolat
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Scroll effect
+  let isScrolled = false;
+  const navbar = document.getElementById('navbar-container');
+  const logo = document.getElementById('navbar-logo');
+
+  function handleScroll() {
+    const scrolled = window.scrollY > 20;
+    
+    if (scrolled !== isScrolled) {
+      isScrolled = scrolled;
+      
+      if (navbar) {
+        if (isScrolled) {
+          navbar.className = 'mx-auto max-w-7xl transition-all duration-500 ease-out pointer-events-auto bg-white/95 backdrop-blur-lg shadow-[0_15px_40px_rgba(232,139,125,0.15)] py-3 px-6 rounded-full border border-white/50';
+        } else {
+          navbar.className = 'mx-auto max-w-7xl transition-all duration-500 ease-out pointer-events-auto bg-white/40 backdrop-blur-md py-4 px-8 rounded-[2rem] border border-white/30 shadow-sm';
+        }
+      }
+      
+      if (logo) {
+        if (isScrolled) {
+          logo.className = 'transition-all duration-300 object-contain h-8 md:h-10';
+        } else {
+          logo.className = 'transition-all duration-300 object-contain h-10 md:h-14';
+        }
+      }
+    }
+  }
+
+  window.addEventListener('scroll', handleScroll);
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+  const closeIcon = document.getElementById('close-icon');
+  let isMenuOpen = false;
+
+  menuToggle?.addEventListener('click', () => {
+    isMenuOpen = !isMenuOpen;
+    
+    if (mobileMenu && menuIcon && closeIcon) {
+      if (isMenuOpen) {
+        mobileMenu.className = 'md:hidden absolute top-20 left-4 right-4 bg-white/95 backdrop-blur-xl shadow-2xl rounded-3xl overflow-hidden transition-all duration-300 ease-in-out pointer-events-auto border border-gray-100 opacity-100 translate-y-0 scale-100';
+        menuIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      } else {
+        mobileMenu.className = 'md:hidden absolute top-20 left-4 right-4 bg-white/95 backdrop-blur-xl shadow-2xl rounded-3xl overflow-hidden transition-all duration-300 ease-in-out pointer-events-auto border border-gray-100 opacity-0 -translate-y-4 scale-95 pointer-events-none';
+        menuIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      }
+    }
+  });
+</script>
+
