@@ -23,7 +23,7 @@ let app: express.Application | null = null
 const config = buildConfig({
   serverURL: process.env.PAYLOAD_API_URL || process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000',
   admin: {
-    user: 'users',
+    disable: true, // Admin panel disabled - headless CMS mode
   },
   collections: [
     BlogPosts,

@@ -23,26 +23,10 @@ const __dirname = path.dirname(__filename)
 const app = express()
 const PORT = process.env.PORT || 3000
 
-// Enable CORS for React app  
-app.use((req, res, next) => {
-  res.header('Access-Control-Allow-Origin', '*');
-  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
-  if (req.method === 'OPTIONS') {
-    return res.sendStatus(200);
-  }
-  next();
-})
-
 const config = buildConfig({
   serverURL: process.env.PAYLOAD_API_URL || 'http://localhost:3000',
   admin: {
-    user: 'users',
-    meta: {
-      titleSuffix: '- Viva La Aviva CMS',
-      favicon: '/favicon.ico',
-      ogImage: '/og-image.jpg',
-    },
+    disable: true, // Admin panel disabled - using headless CMS mode
   },
   collections: [
     BlogPosts,
@@ -92,8 +76,19 @@ const start = async () => {
       },
     })
 
+  // CORS middleware ONLY for custom API endpoints
+  const corsMiddleware = (req: any, res: any, next: any) => {
+    res.header('Access-Control-Allow-Origin', '*');
+    res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+    res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+    if (req.method === 'OPTIONS') {
+      return res.sendStatus(200);
+    }
+    next();
+  }
+
   // Custom REST API endpoints
-  app.get('/api/blog-posts', async (req, res) => {
+  app.get('/api/blog-posts', corsMiddleware, async (req, res) => {
     try {
       const result = await payload.find({
         collection: 'blog-posts',
@@ -107,7 +102,7 @@ const start = async () => {
     }
   })
 
-  app.get('/api/blog-posts/:slug', async (req, res) => {
+  app.get('/api/blog-posts/:slug', corsMiddleware, async (req, res) => {
     try {
       const result = await payload.find({
         collection: 'blog-posts',
@@ -129,7 +124,7 @@ const start = async () => {
     }
   })
 
-  app.get('/api/testimonials', async (req, res) => {
+  app.get('/api/testimonials', corsMiddleware, async (req, res) => {
     try {
       const result = await payload.find({
         collection: 'testimonials',
@@ -142,7 +137,7 @@ const start = async () => {
     }
   })
 
-  app.get('/api/faq-items', async (req, res) => {
+  app.get('/api/faq-items', corsMiddleware, async (req, res) => {
     try {
       const result = await payload.find({
         collection: 'faq-items',
@@ -155,15 +150,25 @@ const start = async () => {
     }
   })
 
-  // Redirect root to admin
+  // Root endpoint
   app.get('/', (req, res) => {
-    res.redirect('/admin')
+    res.json({
+      message: 'Viva La Aviva Headless CMS API',
+      endpoints: {
+        blogPosts: '/api/blog-posts',
+        singlePost: '/api/blog-posts/:slug',
+        testimonials: '/api/testimonials',
+        faqItems: '/api/faq-items'
+      }
+    })
   })
 
   app.listen(PORT, () => {
     console.log(`\n✅ Server listening on port ${PORT}`)
-    console.log(`📦 Admin panel: http://localhost:${PORT}/admin`)
-    console.log(`🔌 Custom API: http://localhost:${PORT}/api/blog-posts\n`)
+    console.log(`🔌 API Endpoints:`)
+    console.log(`   - Blog Posts: http://localhost:${PORT}/api/blog-posts`)
+    console.log(`   - Testimonials: http://localhost:${PORT}/api/testimonials`)
+    console.log(`   - FAQ Items: http://localhost:${PORT}/api/faq-items\n`)
   })
   } catch (error) {
     console.error('❌ Error starting server:', error)
