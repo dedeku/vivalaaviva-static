@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "buildCommand": "cd viva-la-aviva-redesign && npm install && npm run build",
-  "outputDirectory": "viva-la-aviva-redesign/dist",
-  "installCommand": "npm install && cd viva-la-aviva-redesign && npm install",
-  "devCommand": "cd viva-la-aviva-redesign && npm run dev",
+  "buildCommand": "npm install && npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm install",
+  "devCommand": "npm run dev",
   "framework": null,
   "functions": {
     "api/**/*.ts": {

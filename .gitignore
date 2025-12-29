@@ -1,6 +1,8 @@
 # build output
 dist/
-.astro/
+build/
+.output/
+.vercel/
 
 # dependencies
 node_modules/
@@ -13,12 +15,24 @@ pnpm-debug.log*
 
 # environment variables
 .env
+.env.production
 .env.local
-.env.production.local
-.env.development.local
+.env*.local
 
 # macOS-specific files
 .DS_Store
 
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
 # Payload
-.payload/
+payload/dist/
+payload-types.ts
+
+# Temporary files
+*.log
+.playwright-mcp/
