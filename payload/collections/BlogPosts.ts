@@ -1,6 +1,4 @@
-import { CollectionConfig } from 'payload'
-
-export const BlogPosts: CollectionConfig = {
+export const BlogPosts = {
   slug: 'blog-posts',
   admin: {
     useAsTitle: 'title',
@@ -45,13 +43,13 @@ export const BlogPosts: CollectionConfig = {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
-      required: true,
+      required: false,
       label: 'Kiemelt kép',
     },
     {
       name: 'category',
       type: 'select',
-      required: true,
+      required: false,
       label: 'Kategória',
       options: [
         { label: 'Stressz', value: 'stressz' },

@@ -1,6 +1,4 @@
-import { GlobalConfig } from 'payload'
-
-export const SiteSettings: GlobalConfig = {
+export const SiteSettings = {
   slug: 'site-settings',
   label: 'Oldal beállítások',
   access: {

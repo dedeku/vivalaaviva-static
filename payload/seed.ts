@@ -1,10 +1,12 @@
 import payload from 'payload'
 import dotenv from 'dotenv'
+import config from './payload.config'
 
 dotenv.config()
 
 const seed = async () => {
   await payload.init({
+    config,
     secret: process.env.PAYLOAD_SECRET || 'your-secret-key-change-this',
     local: true,
   })
@@ -33,22 +35,82 @@ const seed = async () => {
   const faqData = [
     {
       question: 'Miért jó nekem az Aviva-módszer?',
-      answer: 'Az Aviva-módszer természetes és mellékhatásmentes módon segíthet helyreállítani a test harmóniáját, javítva a belső elválasztású mirigyek működését és az idegrendszer folyamatait.',
+      answer: {
+        root: {
+          type: 'root',
+          children: [
+            {
+              type: 'paragraph',
+              children: [
+                {
+                  type: 'text',
+                  text: 'Az Aviva-módszer természetes és mellékhatásmentes módon segíthet helyreállítani a test harmóniáját, javítva a belső elválasztású mirigyek működését és az idegrendszer folyamatait.',
+                },
+              ],
+            },
+          ],
+        },
+      },
       order: 1,
     },
     {
       question: 'Milyen gyakran kell Aviva-tornát végeznem?',
-      answer: 'Az optimális eredmény elérése érdekében javasoljuk, hogy az Aviva-gyakorlatsort hetente legalább kétszer végezd el.',
+      answer: {
+        root: {
+          type: 'root',
+          children: [
+            {
+              type: 'paragraph',
+              children: [
+                {
+                  type: 'text',
+                  text: 'Az optimális eredmény elérése érdekében javasoljuk, hogy az Aviva-gyakorlatsort hetente legalább kétszer végezd el.',
+                },
+              ],
+            },
+          ],
+        },
+      },
       order: 2,
     },
     {
       question: 'Elvégezhetem otthon a gyakorlatokat?',
-      answer: 'Az Aviva-módszer gyakorlatainak pontos elsajátítása miatt, érdemes az alaptanfolyamon személyesen részt venned, ezt követően, ha szeretnél már nyugodtan tornázhatsz otthon egyedül is, de csatlakozhatsz az online gyakorló órákhoz is.',
+      answer: {
+        root: {
+          type: 'root',
+          children: [
+            {
+              type: 'paragraph',
+              children: [
+                {
+                  type: 'text',
+                  text: 'Az Aviva-módszer gyakorlatainak pontos elsajátítása miatt, érdemes az alaptanfolyamon személyesen részt venned, ezt követően, ha szeretnél már nyugodtan tornázhatsz otthon egyedül is, de csatlakozhatsz az online gyakorló órákhoz is.',
+                },
+              ],
+            },
+          ],
+        },
+      },
       order: 3,
     },
     {
       question: 'Mikor láthatók az első eredmények?',
-      answer: 'Az eredmények egyénileg változóak, azonban általában több hét rendszeres gyakorlás után tapasztalhatók az első pozitív változások.',
+      answer: {
+        root: {
+          type: 'root',
+          children: [
+            {
+              type: 'paragraph',
+              children: [
+                {
+                  type: 'text',
+                  text: 'Az eredmények egyénileg változóak, azonban általában több hét rendszeres gyakorlás után tapasztalhatók az első pozitív változások.',
+                },
+              ],
+            },
+          ],
+        },
+      },
       order: 4,
     },
   ]
@@ -98,7 +160,22 @@ const seed = async () => {
       slug: 'alaptanfolyam',
       courseType: 'alaptanfolyam',
       shortDescription: 'Ismerd meg az Aviva-módszer alapjait egy intenzív, 4 órás tanfolyamon.',
-      description: 'Az alaptanfolyam során elsajátítod az Aviva-módszer teljes gyakorlatsorát. Megtanulod a helyes technikát, megérted a módszer működését, és azonnal elkezdheted alkalmazni az otthonodban.',
+      description: {
+        root: {
+          type: 'root',
+          children: [
+            {
+              type: 'paragraph',
+              children: [
+                {
+                  type: 'text',
+                  text: 'Az alaptanfolyam során elsajátítod az Aviva-módszer teljes gyakorlatsorát. Megtanulod a helyes technikát, megérted a módszer működését, és azonnal elkezdheted alkalmazni az otthonodban.',
+                },
+              ],
+            },
+          ],
+        },
+      },
       price: 25000,
       duration: '4 óra',
       schedule: 'Hétvégén, 10:00-14:00',
@@ -115,7 +192,22 @@ const seed = async () => {
       slug: 'gyakorlo',
       courseType: 'gyakorlo',
       shortDescription: 'Heti rendszeres gyakorló órák az alaptanfolyam elvégzése után.',
-      description: 'A gyakorló órák során közösségben tornázunk, finomítjuk a technikát és támogatjuk egymást az úton.',
+      description: {
+        root: {
+          type: 'root',
+          children: [
+            {
+              type: 'paragraph',
+              children: [
+                {
+                  type: 'text',
+                  text: 'A gyakorló órák során közösségben tornázunk, finomítjuk a technikát és támogatjuk egymást az úton.',
+                },
+              ],
+            },
+          ],
+        },
+      },
       price: 3500,
       duration: '1.5 óra',
       schedule: 'Hétfő és szerda, 18:00-19:30',
@@ -131,7 +223,22 @@ const seed = async () => {
       slug: 'gatizom',
       courseType: 'gatizom',
       shortDescription: 'Speciális gyakorlatok a medencealapi izmok erősítésére.',
-      description: 'A gátizomtorna során célzottan erősítjük a medencealapi izmokat, amely segít az inkontinencia megelőzésében és a szülés utáni regenerációban.',
+      description: {
+        root: {
+          type: 'root',
+          children: [
+            {
+              type: 'paragraph',
+              children: [
+                {
+                  type: 'text',
+                  text: 'A gátizomtorna során célzottan erősítjük a medencealapi izmokat, amely segít az inkontinencia megelőzésében és a szülés utáni regenerációban.',
+                },
+              ],
+            },
+          ],
+        },
+      },
       price: 20000,
       duration: '3 óra',
       features: [
@@ -146,7 +253,22 @@ const seed = async () => {
       slug: 'ovulacios',
       courseType: 'ovulacios',
       shortDescription: 'Célzott gyakorlatok a termékenység természetes támogatására.',
-      description: 'Az ovulációs torna speciális gyakorlatai serkentik a peteérést és támogatják a termékenységet természetes módon.',
+      description: {
+        root: {
+          type: 'root',
+          children: [
+            {
+              type: 'paragraph',
+              children: [
+                {
+                  type: 'text',
+                  text: 'Az ovulációs torna speciális gyakorlatai serkentik a peteérést és támogatják a termékenységet természetes módon.',
+                },
+              ],
+            },
+          ],
+        },
+      },
       price: 18000,
       duration: '2.5 óra',
       features: [

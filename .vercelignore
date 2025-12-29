@@ -1,0 +1,25 @@
+# Dependencies
+node_modules
+viva-la-aviva-redesign/node_modules
+
+# Environment files
+.env
+.env.local
+.env*.local
+
+# Build outputs (will be rebuilt on Vercel)
+dist
+viva-la-aviva-redesign/dist
+
+# Development
+.vscode
+.cursor
+
+# Astro (deprecated)
+src/pages
+src/components
+src/layouts
+public/fonts
+public/images
+astro.config.mjs
+

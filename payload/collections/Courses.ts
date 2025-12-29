@@ -1,6 +1,4 @@
-import { CollectionConfig } from 'payload'
-
-export const Courses: CollectionConfig = {
+export const Courses = {
   slug: 'courses',
   admin: {
     useAsTitle: 'title',

@@ -1,6 +1,4 @@
-import { CollectionConfig } from 'payload'
-
-export const FAQItems: CollectionConfig = {
+export const FAQItems = {
   slug: 'faq-items',
   admin: {
     useAsTitle: 'question',

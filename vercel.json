@@ -1,18 +1,19 @@
 {
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "devCommand": "npm run dev",
-  "installCommand": "npm install",
-  "framework": "astro",
+  "version": 2,
+  "buildCommand": "cd viva-la-aviva-redesign && npm install && npm run build",
+  "outputDirectory": "viva-la-aviva-redesign/dist",
+  "installCommand": "npm install && cd viva-la-aviva-redesign && npm install",
+  "devCommand": "cd viva-la-aviva-redesign && npm run dev",
+  "framework": null,
+  "functions": {
+    "api/**/*.ts": {
+      "runtime": "nodejs20.x"
+    }
+  },
   "rewrites": [
     {
       "source": "/api/:path*",
       "destination": "/api/:path*"
-    },
-    {
-      "source": "/admin/:path*",
-      "destination": "/admin/:path*"
     }
   ]
 }
-

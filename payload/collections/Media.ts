@@ -1,6 +1,4 @@
-import { CollectionConfig } from 'payload'
-
-export const Media: CollectionConfig = {
+export const Media = {
   slug: 'media',
   admin: {
     useAsTitle: 'alt',

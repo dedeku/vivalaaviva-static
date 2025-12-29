@@ -1,0 +1,7 @@
+{
+  "name": "Viva La Aviva Redesign",
+  "description": "A modern, playful redesign of the Viva La Aviva health gymnastics website, featuring soft gradients, fluid animations, and a Gemini-powered health assistant.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
